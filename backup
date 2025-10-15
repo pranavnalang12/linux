@@ -1,0 +1,73 @@
+pract 1 DHCP 
+
+sudo apt-get update 
+sudo apt-get install isc-dhcp-server
+ip a
+sudo nano /etc/default/isc-dhcp-server
+sudo nano /etc/dhcp/dhcpd.conf
+sudo systemctl restart isc-dhcp-server
+
+
+
+
+pract 2 add user
+
+
+pract 3 NTP 
+
+sudo apt-get update 
+sudo apt install ntp
+sudo systemctl start ntp 
+sudo systemctl status ntp 
+
+
+
+pract 4 ssh 
+
+sudo apy install openssh-server -y 
+sudo systemctl enable ssh 
+sudo systemctl status ssh 
+sudo nano /etc/sudoers
+#add user 
+ubuntu ALL=(ALL:ALL)ALL
+sudo nano /etc/ssh/sshd_config
+#passwordAuthentication yes 
+#usePAM yes 
+sudo systemctl start ssh 
+#go to windows cmd 
+shh -l ubuntu and ip of your machine 
+
+
+
+pract 5 DNS
+sudo apt install bind9 bind9utils bind9-doc net-tools -y 
+cd /etc/bind
+ifconfig
+ls
+sudo nano named.conf.options
+sudo nano db.example.com
+
+sudo nano db.192
+sudo ufw status 
+sudo ufw enable 
+sudo ufw allow bind9 
+cmd ping example.com
+
+
+
+pract 7 ldap 
+
+sudo apt install slapd ldap-utils 
+
+sudo dpkg-reconfigure slapd
+no
+example.com
+123456
+no
+yes
+sudo slappasswd -h {SSHA}
+sudo nano user.ldif
+#replace your userpasswrd SSHA value 
+sudo apt install phpldapadmin
+sudo nano /etc/phpldapadmin/config.php
+verify on local host 
